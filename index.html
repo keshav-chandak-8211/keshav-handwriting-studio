@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1ea">
+  <meta name="description" content="Turn typed text into pages rendered with Keshav's actual handwriting samples.">
+  <title>Keshav Handwriting Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Keshav Handwriting Studio home">
+      <span class="brand-mark">Kh</span>
+      <span><strong>Keshav Handwriting Studio</strong><small>YOUR WORDS, YOUR HANDWRITING</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="privacy"><span class="privacy-dot"></span> Runs privately in your browser</span>
+      <a class="help-link" href="#how-it-works">How it works</a>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="editor-panel" aria-label="Text and handwriting settings">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">HANDWRITING CONVERTER</p>
+          <h1>Make it look<br><em>handwritten.</em></h1>
+        </div>
+        <span class="version-pill">BETA 01</span>
+      </div>
+
+      <label class="field-label" for="sourceText">Your text</label>
+      <textarea id="sourceText" spellcheck="false" placeholder="Start typing or paste your notes here…">Photosynthesis is the process by which green plants prepare their food.
+
+Energy cannot be created or destroyed.
+
+The quick brown fox jumps over the lazy dog.</textarea>
+      <div class="text-meta"><span id="charCount">0 characters</span><span id="wordCount">0 words</span></div>
+
+      <div class="section-rule"></div>
+      <div class="section-title-row"><h2>Paper</h2><span class="section-note">PAGE STYLE</span></div>
+      <div class="choice-row" role="group" aria-label="Paper style">
+        <button class="choice active" data-paper="ruled" aria-pressed="true"><span class="paper-icon ruled-icon"></span>Ruled</button>
+        <button class="choice" data-paper="blank" aria-pressed="false"><span class="paper-icon blank-icon"></span>Blank</button>
+        <button class="choice" data-paper="grid" aria-pressed="false"><span class="paper-icon grid-icon"></span>Grid</button>
+      </div>
+
+      <div class="section-title-row settings-title"><h2>Writing</h2><span class="section-note">TUNE THE LOOK</span></div>
+      <div class="setting-block">
+        <div class="setting-label"><label for="fontSize">Writing size</label><output id="fontSizeValue">42 px</output></div>
+        <input id="fontSize" type="range" min="30" max="58" value="42" step="1">
+      </div>
+      <div class="setting-block">
+        <div class="setting-label"><label for="lineSpacing">Line spacing</label><output id="lineSpacingValue">1.65×</output></div>
+        <input id="lineSpacing" type="range" min="1.25" max="2.2" value="1.65" step="0.05">
+      </div>
+      <div class="setting-block">
+        <div class="setting-label"><label for="letterSpacing">Letter spacing</label><output id="letterSpacingValue">2 px</output></div>
+        <input id="letterSpacing" type="range" min="0" max="7" value="2" step="0.5">
+      </div>
+
+      <div class="setting-block ink-block">
+        <div class="setting-label"><span>Ink colour</span><span class="section-note">PEN</span></div>
+        <div class="ink-options" role="group" aria-label="Ink colour">
+          <button class="ink-choice active" data-ink="#172f78" aria-label="Blue ink" title="Blue ink"><span style="--swatch:#172f78"></span><b>Blue</b></button>
+          <button class="ink-choice" data-ink="#202126" aria-label="Black ink" title="Black ink"><span style="--swatch:#202126"></span><b>Black</b></button>
+          <button class="ink-choice" data-ink="#315b48" aria-label="Green ink" title="Green ink"><span style="--swatch:#315b48"></span><b>Green</b></button>
+        </div>
+      </div>
+
+      <div class="setting-block variation-block">
+        <label class="toggle-row" for="naturalVariation"><span><strong>Natural variation</strong><small>Slight changes in tilt and size</small></span><input id="naturalVariation" type="checkbox" checked><i aria-hidden="true"></i></label>
+      </div>
+
+      <div class="section-rule"></div>
+      <div class="section-title-row"><h2>Page size</h2><span class="section-note">PRINT LAYOUT</span></div>
+      <div class="select-wrap">
+        <select id="pageSize" aria-label="Page size">
+          <option value="a4">A4 · 210 × 297 mm</option>
+          <option value="letter">US Letter · 8.5 × 11 in</option>
+        </select>
+        <span class="select-chevron">⌄</span>
+      </div>
+
+      <div class="export-actions">
+        <button id="downloadPng" class="button button-secondary"><span>↓</span> Download PNG</button>
+        <button id="downloadPdf" class="button button-primary"><span>↗</span> Print / Save PDF</button>
+      </div>
+      <p class="export-note">PNG saves the selected page. PDF opens your browser's print dialog for all pages.</p>
+      <p id="statusMessage" class="status-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="preview-panel" aria-label="Handwriting preview">
+      <div class="preview-toolbar">
+        <div><p class="eyebrow">LIVE OUTPUT</p><h2>Your page</h2></div>
+        <div class="preview-tools">
+          <button id="prevPage" class="icon-button" aria-label="Previous page" disabled>‹</button>
+          <span id="pageCounter">Page 1 of 1</span>
+          <button id="nextPage" class="icon-button" aria-label="Next page" disabled>›</button>
+        </div>
+      </div>
+      <div class="paper-stage" id="paperStage">
+        <div class="empty-state" id="emptyState" hidden><span>✎</span><strong>Your page will appear here</strong><small>Type something on the left to begin.</small></div>
+        <canvas id="previewCanvas" width="1240" height="1754" aria-label="Handwriting preview canvas"></canvas>
+      </div>
+      <div class="preview-footer"><span><i class="live-dot"></i> Live preview</span><span id="pageDetails">A4 · Ruled paper</span></div>
+    </section>
+  </main>
+
+  <section class="info-section" id="how-it-works">
+    <div class="info-copy"><p class="eyebrow">ABOUT THIS PROJECT</p><h2>Built from your<br><em>actual handwriting.</em></h2><p>The letters are image samples extracted from the handwriting sheets you uploaded. The page is drawn locally in your browser; your typed text is not sent to a server.</p></div>
+    <div class="info-cards">
+      <article><span>01</span><h3>Your letter shapes</h3><p>Uppercase, lowercase and digits come from your scanned samples.</p></article>
+      <article><span>02</span><h3>Natural feel</h3><p>Small per-letter changes in angle and scale help avoid perfectly uniform lines.</p></article>
+      <article><span>03</span><h3>Ready to print</h3><p>Arrange text on A4 or Letter paper, then save or print your pages.</p></article>
+    </div>
+  </section>
+  <footer class="footer"><span>© Keshav Handwriting Studio</span><span>Personal handwriting project · Runs locally in your browser</span></footer>
+
+  <script src="assets/handwriting-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
