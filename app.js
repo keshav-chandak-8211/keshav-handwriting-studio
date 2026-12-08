@@ -8,7 +8,7 @@
     pageSize: 'a4',
     fontSize: 42,
     lineSpacing: 1.65,
-    letterSpacing: 2,
+    letterSpacing: 0,
     naturalVariation: true,
     pageCanvases: [],
     currentPage: 0,
@@ -59,7 +59,7 @@
     if (character === '\t') return state.fontSize * 1.55;
     const glyph = glyphFor(character);
     if (!glyph) return state.fontSize * (/[.,:;!'"`]/.test(character) ? 0.28 : 0.52);
-    return Math.max(glyph.w * scale * 0.94, state.fontSize * 0.2) + state.letterSpacing;
+    return Math.max(glyph.w * scale * 0.80, state.fontSize * 0.18) + state.letterSpacing;
   }
 
   function measureWord(word, scale) {
@@ -146,8 +146,8 @@
     }
 
     const jitterAngle = state.naturalVariation ? (random() - 0.5) * 0.045 : 0;
-    const jitterScale = state.naturalVariation ? 0.96 + random() * 0.08 : 1;
-    const yJitter = state.naturalVariation ? (random() - 0.5) * 2.4 : 0;
+    const jitterScale = state.naturalVariation ? 0.94 + random() * 0.12 : 1;
+    const yJitter = state.naturalVariation ? (random() - 0.5) * 3.0 : 0;
     const drawScale = scale * jitterScale;
     const destW = glyph.w * drawScale;
     const destH = glyph.h * drawScale;
@@ -161,7 +161,7 @@
     );
     ctx.restore();
 
-    return x + Math.max(destW * 0.94, state.fontSize * 0.2) + state.letterSpacing;
+    return x + Math.max(destW * 0.80, state.fontSize * 0.18) + state.letterSpacing;
   }
 
   function renderDocumentWithLines(text) {
