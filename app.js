@@ -6,8 +6,8 @@
     paper: 'ruled',
     ink: '#172f78',
     pageSize: 'a4',
-    fontSize: 42,
-    lineSpacing: 1.65,
+    fontSize: 48,
+    lineSpacing: 1.55,
     letterSpacing: 0,
     naturalVariation: true,
     pageCanvases: [],
@@ -124,6 +124,15 @@
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     state.tintCache[key] = canvas;
     return canvas;
+  }
+
+  // The original crop metadata placed several ordinary lowercase letters at
+  // inconsistent heights. Align normal letters to the writing line, while
+  // preserving the measured descenders for g, j, p, q, y and f.
+  function baselineOffset(glyph, character) {
+    const descenders = new Set(['f', 'g', 'j', 'p', 'q', 'y']);
+    if (glyph.group === 'lower' && descenders.has(character)) return glyph.baseline;
+    return glyph.h;
   }
 
   function drawCharacter(ctx, character, x, baselineY, scale, random) {
