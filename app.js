@@ -34,13 +34,18 @@
   async function loadGlyphs() {
     const profile = $('handwritingProfile').value;
     const data = profile === 'tashi' ? window.TASHI_HANDWRITING_DATA : window.KESHAV_HANDWRITING_DATA;
+    const profileName = profile === 'tashi' ? "Tashi's" : "Keshav's";
     if (!data || !data.glyphs || !data.atlasDataUrl) {
-      throw new Error('The handwriting character data is missing. Make sure assets/handwriting-data.js is included.');
+      throw new Error(profileName + ' handwriting data is missing. Refresh the page and try again.');
+    }
+    const encodedAtlas = data.atlasDataUrl.split(',')[1] || '';
+    if (!encodedAtlas || encodedAtlas.length % 4 !== 0) {
+      throw new Error(profileName + ' handwriting atlas is incomplete. Refresh the page to reload it.');
     }
     const atlasImage = await new Promise((resolve, reject) => {
       const img = new Image();
       img.onload = () => resolve(img);
-      img.onerror = () => reject(new Error('Could not load the handwriting atlas.'));
+      img.onerror = () => reject(new Error("Could not load " + profileName + " handwriting atlas. The image data may be damaged."));
       img.src = data.atlasDataUrl;
     });
     const rawGlyphs = data.glyphs;
