@@ -30,6 +30,13 @@
         <span class="version-pill">BETA 01</span>
       </div>
 
+      <div class="profile-picker">
+        <label class="field-label" for="handwritingProfile">Handwriting</label>
+        <select id="handwritingProfile" aria-label="Choose handwriting">
+          <option value="keshav">Keshav · My handwriting</option>
+          <option value="tashi">Tashi · Friend's handwriting</option>
+        </select>
+      </div>
       <label class="field-label" for="sourceText">Your text</label>
       <textarea id="sourceText" spellcheck="false" placeholder="Start typing or paste your notes here…">Photosynthesis is the process by which green plants prepare their food.
 
@@ -118,7 +125,8 @@ The quick brown fox jumps over the lazy dog.</textarea>
   </section>
   <footer class="footer"><span>© Keshav Handwriting Studio</span><span>Personal handwriting project · Runs locally in your browser</span></footer>
 
-  <script src="assets/handwriting-data.js"></script>
+  <script src="assets/keshav-handwriting-data.js"></script>
+  <script src="assets/tashi-handwriting-data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
