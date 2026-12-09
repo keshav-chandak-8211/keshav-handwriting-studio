@@ -59,7 +59,7 @@
     if (character === '\t') return state.fontSize * 1.55;
     const glyph = glyphFor(character);
     if (!glyph) return state.fontSize * (/[.,:;!'"`]/.test(character) ? 0.28 : 0.52);
-    return Math.max(glyph.w * scale * 0.80, state.fontSize * 0.18) + state.letterSpacing;
+    return Math.max(glyph.w * scale * 0.98, state.fontSize * 0.20) + state.letterSpacing;
   }
 
   function measureWord(word, scale) {
@@ -166,11 +166,11 @@
     ctx.drawImage(
       tintedGlyph(glyph),
       0, 0, glyph.w, glyph.h,
-      -destW / 2, -glyph.baseline * drawScale, destW, destH
+      -destW / 2, -baselineOffset(glyph, character) * drawScale, destW, destH
     );
     ctx.restore();
 
-    return x + Math.max(destW * 0.80, state.fontSize * 0.18) + state.letterSpacing;
+    return x + Math.max(destW * 0.98, state.fontSize * 0.20) + state.letterSpacing;
   }
 
   function renderDocumentWithLines(text) {
