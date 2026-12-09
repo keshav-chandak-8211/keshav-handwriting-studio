@@ -42,7 +42,13 @@
       img.onerror = () => reject(new Error('Could not load the handwriting atlas.'));
       img.src = data.atlasDataUrl;
     });
-    state.glyphs = data.glyphs;
+    const rawGlyphs = data.glyphs;
+    state.glyphs = Object.fromEntries(Object.entries(rawGlyphs).map(([character, glyph]) => [
+      character,
+      Array.isArray(glyph)
+        ? { x: glyph[0], y: glyph[1], w: glyph[2], h: glyph[3], baseline: glyph[4], group: ['upper', 'lower', 'digits'][glyph[5]] }
+        : glyph
+    ]));
     state.atlas = atlasImage;
   }
 
