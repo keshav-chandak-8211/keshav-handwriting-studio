@@ -32,7 +32,8 @@
   }
 
   async function loadGlyphs() {
-    const data = window.HANDWRITING_DATA;
+    const profile = $('handwritingProfile').value;
+    const data = profile === 'tashi' ? window.TASHI_HANDWRITING_DATA : window.KESHAV_HANDWRITING_DATA;
     if (!data || !data.glyphs || !data.atlasDataUrl) {
       throw new Error('The handwriting character data is missing. Make sure assets/handwriting-data.js is included.');
     }
@@ -290,6 +291,19 @@
 
   function bindControls() {
     $('sourceText').addEventListener('input', scheduleRender);
+    $('handwritingProfile').addEventListener('change', async () => {
+      try {
+        await loadGlyphs();
+        state.tintCache = {};
+        state.currentPage = 0;
+        render();
+        setStatus($('handwritingProfile').value === 'tashi'
+          ? "Tashi's handwriting selected."
+          : "Your handwriting selected.");
+      } catch (error) {
+        setStatus(error.message || 'Could not switch handwriting.', true);
+      }
+    });
     $('fontSize').addEventListener('input', (event) => {
       state.fontSize = Number(event.target.value);
       $('fontSizeValue').textContent = `${state.fontSize} px`;
